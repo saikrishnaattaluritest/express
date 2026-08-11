@@ -43,6 +43,15 @@ describe('utils.normalizeType acceptParams method', () => {
       params: {}
     });
   });
+
+  it('should parse multiple parameters including quality', () => {
+    const result = utils.normalizeType('text/html;q=0.8;level=1');
+    assert.deepEqual(result, {
+      value: 'text/html',
+      quality: 0.8,
+      params: { level: '1' }
+    });
+  });
 });
 
 describe('utils.setCharset(type, charset)', function () {
