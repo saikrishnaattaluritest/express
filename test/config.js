@@ -59,6 +59,12 @@ describe('config', function () {
         app.set('trust proxy', fn)
         assert.equal(app.get('trust proxy fn'), fn)
       })
+
+      it('should ignore empty entries in comma-separated string', function(){
+        var app = express()
+        app.set('trust proxy', '127.0.0.1, , 10.0.0.1,')
+        assert.equal(typeof app.get('trust proxy fn'), 'function')
+      })
     })
   })
 
