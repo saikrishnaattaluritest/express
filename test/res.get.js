@@ -17,5 +17,29 @@ describe('res', function(){
       .get('/')
       .expect(200, 'text/x-foo', done);
     })
+
+    it('should throw for missing header field', function (done) {
+      var app = express()
+
+      app.use(function (req, res) {
+        res.end(res.get())
+      })
+
+      request(app)
+      .get('/')
+      .expect(500, /TypeError: field argument is required to res.get/, done)
+    })
+
+    it('should throw for non-string header field', function (done) {
+      var app = express()
+
+      app.use(function (req, res) {
+        res.end(res.get(42))
+      })
+
+      request(app)
+      .get('/')
+      .expect(500, /TypeError: field must be a string to res.get/, done)
+    })
   })
 })
