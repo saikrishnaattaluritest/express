@@ -9,6 +9,8 @@
 
 ## 🚀 Improvements
 
+* Validate the `field` argument passed to `res.get()`, throwing a clear `TypeError` when it is missing or not a string. This mirrors the existing validation in `req.get()` and surfaces programming mistakes instead of silently returning `undefined`.
+
 * Allow conditional revalidation for QUERY requests. `req.fresh` previously only validated freshness for GET and HEAD requests, so QUERY responses never returned 304 despite a matching validator. Since QUERY is a safe, idempotent, and cacheable method that supports conditional requests, it is now included in the freshness check - by [@Cherry](https://github.com/Cherry) in [#7366](https://github.com/expressjs/express/pull/7366)
 
     ```js
