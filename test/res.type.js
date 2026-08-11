@@ -108,6 +108,18 @@ describe('res', function(){
         .expect('Content-Type', 'application/json; charset=utf-8')
         .end(done);
       })
+
+      it('should error for non-string type', function(done){
+        var app = express();
+
+        app.use(function(req, res){
+          res.type(42).end();
+        });
+
+        request(app)
+        .get('/')
+        .expect(500, /TypeError: type must be a string to res.type/, done);
+      })
     })
   })
 })
