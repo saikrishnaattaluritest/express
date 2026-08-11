@@ -113,3 +113,16 @@ describe('utils.compileETag()', function () {
     assert.throws(() => utils.compileETag({}), TypeError);
   });
 });
+
+describe('utils.compileTrust(val)', function () {
+  it('should ignore empty entries from a trailing comma', function () {
+    var fn = utils.compileTrust('127.0.0.1, ');
+    assert.strictEqual(fn('127.0.0.1', 0), true);
+  });
+
+  it('should ignore empty entries from repeated commas', function () {
+    var fn = utils.compileTrust('127.0.0.1,,10.0.0.1');
+    assert.strictEqual(fn('127.0.0.1', 0), true);
+    assert.strictEqual(fn('10.0.0.1', 0), true);
+  });
+});
